@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Panel principal";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="display-5">Bienvenido a POS Retail</h1>
+        <p class="lead">Sistema de punto de venta para gestión de compras, ventas, inventario y Kardex.</p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Productos</h4>
+                    <p>Gestión de productos, precios y stock.</p>
+                    <a class="btn btn-primary" asp-controller="Productos" asp-action="Index">Ir a productos</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Proveedores</h4>
+                    <p>Gestión de proveedores para compras y devoluciones.</p>
+                    <a class="btn btn-dark" asp-controller="Proveedores" asp-action="Index">Ir a proveedores</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Clientes</h4>
+                    <p>Gestión de clientes para ventas y comprobantes.</p>
+                    <a class="btn btn-primary" asp-controller="Clientes" asp-action="Index">Ir a clientes</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-3">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Compras</h4>
+                    <p>Registro de compras al contado y crédito.</p>
+                    <a class="btn btn-success" asp-controller="Compras" asp-action="Index">Ir a compras</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Devoluciones</h4>
+                    <p>Registro de devoluciones de productos al proveedor.</p>
+                    <a class="btn btn-danger" asp-controller="DevolucionesProveedor" asp-action="Index">Ir a devoluciones</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Ventas</h4>
+                    <p>Registro de ventas, pagos y comprobantes.</p>
+                    <a class="btn btn-warning" asp-controller="Ventas" asp-action="Index">Ir a ventas</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-3">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Kardex</h4>
+                    <p>Consulta de movimientos de entrada y salida de inventario.</p>
+                    <a class="btn btn-info" asp-controller="Kardex" asp-action="Index">Ver Kardex</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Reportes</h4>
+                    <p>Consulta de reportes básicos de ventas.</p>
+                    <a class="btn btn-secondary" asp-controller="Reportes" asp-action="Ventas">Ver reportes</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

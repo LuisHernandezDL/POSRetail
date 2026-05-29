@@ -1,0 +1,71 @@
+﻿@model POSRetail.Models.Venta
+
+@{
+    ViewData["Title"] = "Comprobante de venta";
+    var pago = Model.Pagos?.FirstOrDefault();
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header text-center">
+            <h2>POS Retail</h2>
+            <h4>Comprobante de venta</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p><strong>No. Venta:</strong> @Model.IdVenta</p>
+                    <p><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p><strong>Cliente:</strong> @Model.Cliente?.Nombre</p>
+                    <p><strong>NIT:</strong> @Model.Cliente?.Nit</p>
+                </div>
+
+                <div class="col-md-6">
+                    <p><strong>Vendedor:</strong> @Model.Usuario?.NombreUsuario</p>
+                    <p><strong>Estado:</strong> @Model.Estado</p>
+                    <p><strong>No. Pago:</strong> @pago?.NumeroComprobante</p>
+                    <p><strong>Método de pago:</strong> @pago?.MetodoPago</p>
+                </div>
+            </div>
+
+            <h5>Detalle de productos</h5>
+
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detalle in Model.DetalleVentas!)
+                    {
+                        <tr>
+                            <td>@detalle.Producto?.Nombre</td>
+                            <td>@detalle.Cantidad</td>
+                            <td>Q @detalle.PrecioUnitario</td>
+                            <td>Q @detalle.Subtotal</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="text-end">
+                <h4>Total: Q @Model.Total</h4>
+                <p><strong>Monto pagado:</strong> Q @pago?.Monto</p>
+            </div>
+        </div>
+
+        <div class="card-footer text-center">
+            <p>Gracias por su compra.</p>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <button onclick="window.print()" class="btn btn-primary">Imprimir comprobante</button>
+        <a asp-action="Index" class="btn btn-secondary">Volver a ventas</a>
+    </div>
+</div>

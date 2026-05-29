@@ -1,0 +1,56 @@
+﻿@model POSRetail.ViewModels.DevolucionProveedorViewModel
+
+@{
+    ViewData["Title"] = "Nueva devolución al proveedor";
+}
+
+<div class="container mt-4">
+    <h2>Nueva devolución al proveedor</h2>
+    <p>Registre una devolución de producto al proveedor.</p>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            Revise los datos ingresados antes de continuar.
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label class="form-label">Proveedor</label>
+            <select asp-for="IdProveedor" asp-items="ViewBag.Proveedores" class="form-control">
+                <option value="">Seleccione un proveedor</option>
+            </select>
+            <span asp-validation-for="IdProveedor" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Producto</label>
+            <select asp-for="IdProducto" asp-items="ViewBag.Productos" class="form-control">
+                <option value="">Seleccione un producto</option>
+            </select>
+            <span asp-validation-for="IdProducto" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cantidad</label>
+            <input asp-for="Cantidad" class="form-control" />
+            <span asp-validation-for="Cantidad" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Precio unitario</label>
+            <input asp-for="PrecioUnitario" class="form-control" />
+            <span asp-validation-for="PrecioUnitario" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Motivo</label>
+            <textarea asp-for="Motivo" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Motivo" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Registrar devolución</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

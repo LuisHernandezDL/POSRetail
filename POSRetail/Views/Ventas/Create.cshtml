@@ -1,0 +1,52 @@
+﻿@model POSRetail.ViewModels.VentaViewModel
+
+@{
+    ViewData["Title"] = "Nueva venta";
+}
+
+<div class="container mt-4">
+    <h2>Nueva venta</h2>
+    <p>Registre una venta de productos.</p>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            Revise los datos ingresados antes de continuar.
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label class="form-label">Cliente</label>
+            <select asp-for="IdCliente" asp-items="ViewBag.Clientes" class="form-control">
+                <option value="">Seleccione un cliente</option>
+            </select>
+            <span asp-validation-for="IdCliente" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Producto</label>
+            <select asp-for="IdProducto" asp-items="ViewBag.Productos" class="form-control">
+                <option value="">Seleccione un producto</option>
+            </select>
+            <span asp-validation-for="IdProducto" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cantidad</label>
+            <input asp-for="Cantidad" class="form-control" />
+            <span asp-validation-for="Cantidad" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Método de pago</label>
+            <select asp-for="MetodoPago" asp-items="ViewBag.MetodosPago" class="form-control">
+                <option value="">Seleccione método de pago</option>
+            </select>
+            <span asp-validation-for="MetodoPago" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Registrar venta</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

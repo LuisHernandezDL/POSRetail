@@ -1,0 +1,44 @@
+﻿@model IEnumerable<POSRetail.Models.DevolucionProveedor>
+
+@{
+    ViewData["Title"] = "Devoluciones al proveedor";
+}
+
+<div class="container mt-4">
+    <h2>Devoluciones al proveedor</h2>
+    <p>Listado de devoluciones realizadas a proveedores.</p>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">Nueva devolución</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>No.</th>
+                <th>Fecha</th>
+                <th>Proveedor</th>
+                <th>Motivo</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th style="width: 120px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var devolucion in Model)
+            {
+                <tr>
+                    <td>@devolucion.IdDevolucion</td>
+                    <td>@devolucion.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@devolucion.Proveedor?.Nombre</td>
+                    <td>@devolucion.Motivo</td>
+                    <td>Q @devolucion.Total</td>
+                    <td>@devolucion.Estado</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@devolucion.IdDevolucion" class="btn btn-info btn-sm">Detalle</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Volver al inicio</a>
+</div>

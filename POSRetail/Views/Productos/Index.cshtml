@@ -1,0 +1,52 @@
+﻿@model IEnumerable<POSRetail.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="container mt-4">
+    <h2>Productos</h2>
+    <p>Listado de productos registrados en el sistema.</p>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">Nuevo producto</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Precio compra</th>
+                <th>Precio venta</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th style="width: 180px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var producto in Model)
+            {
+                <tr>
+                    <td>@producto.Codigo</td>
+                    <td>@producto.Nombre</td>
+                    <td>Q @producto.PrecioCompra</td>
+                    <td>Q @producto.PrecioVenta</td>
+                    <td>@producto.Stock</td>
+                    <td>
+                        @if (producto.Estado)
+                        {
+                            <span class="badge bg-success">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactivo</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@producto.IdProducto" class="btn btn-warning btn-sm">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@producto.IdProducto" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

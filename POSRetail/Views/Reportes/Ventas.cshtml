@@ -1,0 +1,81 @@
+﻿@model IEnumerable<POSRetail.Models.Venta>
+
+@{
+    ViewData["Title"] = "Reporte de ventas";
+}
+
+<div class="container mt-4">
+    <h2>Reporte de ventas</h2>
+    <p>Consulta básica de ventas registradas en el sistema.</p>
+
+    <form asp-action="Ventas" method="get" class="row mb-4">
+        <div class="col-md-4">
+            <label class="form-label">Fecha inicio</label>
+            <input type="date" name="fechaInicio" value="@ViewBag.FechaInicio" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Fecha fin</label>
+            <input type="date" name="fechaFin" value="@ViewBag.FechaFin" class="form-control" />
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary me-2">Filtrar</button>
+            <a asp-action="Ventas" class="btn btn-secondary">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Total vendido</h5>
+                    <h3>Q @ViewBag.TotalVentas</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Cantidad de ventas</h5>
+                    <h3>@ViewBag.CantidadVentas</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>No. Venta</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Usuario</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Comprobante</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var venta in Model)
+            {
+                <tr>
+                    <td>@venta.IdVenta</td>
+                    <td>@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@venta.Cliente?.Nombre</td>
+                    <td>@venta.Usuario?.NombreUsuario</td>
+                    <td>Q @venta.Total</td>
+                    <td>@venta.Estado</td>
+                    <td>
+                        <a asp-controller="Ventas" asp-action="Comprobante" asp-route-id="@venta.IdVenta" class="btn btn-success btn-sm">
+                            Ver comprobante
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Volver al inicio</a>
+</div>

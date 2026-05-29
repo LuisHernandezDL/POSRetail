@@ -1,0 +1,58 @@
+﻿@model POSRetail.ViewModels.CompraViewModel
+
+@{
+    ViewData["Title"] = "Nueva compra";
+}
+
+<div class="container mt-4">
+    <h2>Nueva compra</h2>
+    <p>Registre una compra al contado o al crédito.</p>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            Revise los datos ingresados antes de continuar.
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label class="form-label">Proveedor</label>
+            <select asp-for="IdProveedor" asp-items="ViewBag.Proveedores" class="form-control">
+                <option value="">Seleccione un proveedor</option>
+            </select>
+            <span asp-validation-for="IdProveedor" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Producto</label>
+            <select asp-for="IdProducto" asp-items="ViewBag.Productos" class="form-control">
+                <option value="">Seleccione un producto</option>
+            </select>
+            <span asp-validation-for="IdProducto" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tipo de compra</label>
+            <select asp-for="TipoCompra" asp-items="ViewBag.TiposCompra" class="form-control">
+                <option value="">Seleccione el tipo de compra</option>
+            </select>
+            <span asp-validation-for="TipoCompra" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cantidad</label>
+            <input asp-for="Cantidad" class="form-control" />
+            <span asp-validation-for="Cantidad" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Precio unitario</label>
+            <input asp-for="PrecioUnitario" class="form-control" />
+            <span asp-validation-for="PrecioUnitario" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Registrar compra</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

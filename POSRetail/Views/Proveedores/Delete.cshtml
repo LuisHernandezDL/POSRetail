@@ -1,0 +1,37 @@
+﻿@model POSRetail.Models.Proveedor
+
+@{
+    ViewData["Title"] = "Eliminar proveedor";
+}
+
+<div class="container mt-4">
+    <h2>Eliminar proveedor</h2>
+
+    <div class="alert alert-warning">
+        ¿Está seguro que desea desactivar este proveedor?
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Nombre</dt>
+        <dd class="col-sm-9">@Model.Nombre</dd>
+
+        <dt class="col-sm-3">NIT</dt>
+        <dd class="col-sm-9">@Model.Nit</dd>
+
+        <dt class="col-sm-3">Teléfono</dt>
+        <dd class="col-sm-9">@Model.Telefono</dd>
+
+        <dt class="col-sm-3">Correo</dt>
+        <dd class="col-sm-9">@Model.Correo</dd>
+
+        <dt class="col-sm-3">Dirección</dt>
+        <dd class="col-sm-9">@Model.Direccion</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="IdProveedor" />
+
+        <button type="submit" class="btn btn-danger">Desactivar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

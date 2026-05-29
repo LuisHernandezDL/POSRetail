@@ -1,0 +1,59 @@
+﻿@model IEnumerable<POSRetail.Models.KardexMovimiento>
+
+@{
+    ViewData["Title"] = "Kardex";
+}
+
+<div class="container mt-4">
+    <h2>Kardex de productos</h2>
+    <p>Consulta de movimientos de entrada y salida de inventario.</p>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Tipo movimiento</th>
+                <th>Referencia</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>Stock resultante</th>
+                <th>Observación</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movimiento in Model)
+            {
+                <tr>
+                    <td>@movimiento.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@movimiento.Producto?.Nombre</td>
+                    <td>
+                        @if (movimiento.TipoMovimiento == "Compra")
+                        {
+                            <span class="badge bg-success">Compra</span>
+                        }
+                        else if (movimiento.TipoMovimiento == "Venta")
+                        {
+                            <span class="badge bg-warning text-dark">Venta</span>
+                        }
+                        else if (movimiento.TipoMovimiento == "DevolucionProveedor")
+                        {
+                            <span class="badge bg-danger">Devolución proveedor</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@movimiento.TipoMovimiento</span>
+                        }
+                    </td>
+                    <td>@movimiento.Referencia</td>
+                    <td>@movimiento.Entrada</td>
+                    <td>@movimiento.Salida</td>
+                    <td>@movimiento.StockResultante</td>
+                    <td>@movimiento.Observacion</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Volver al inicio</a>
+</div>

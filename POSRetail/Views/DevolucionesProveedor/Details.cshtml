@@ -1,0 +1,46 @@
+﻿@model POSRetail.Models.DevolucionProveedor
+
+@{
+    ViewData["Title"] = "Detalle de devolución";
+}
+
+<div class="container mt-4">
+    <h2>Detalle de devolución al proveedor</h2>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>No. Devolución:</strong> @Model.IdDevolucion</p>
+            <p><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy HH:mm")</p>
+            <p><strong>Proveedor:</strong> @Model.Proveedor?.Nombre</p>
+            <p><strong>Motivo:</strong> @Model.Motivo</p>
+            <p><strong>Total:</strong> Q @Model.Total</p>
+            <p><strong>Estado:</strong> @Model.Estado</p>
+        </div>
+    </div>
+
+    <h4>Productos devueltos</h4>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio unitario</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var detalle in Model.DetalleDevolucionesProveedor!)
+            {
+                <tr>
+                    <td>@detalle.Producto?.Nombre</td>
+                    <td>@detalle.Cantidad</td>
+                    <td>Q @detalle.PrecioUnitario</td>
+                    <td>Q @detalle.Subtotal</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>

@@ -1,0 +1,57 @@
+﻿@model POSRetail.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow">
+                <div class="card-header text-center">
+                    <h3>POS Retail</h3>
+                    <p class="mb-0">Inicio de sesión</p>
+                </div>
+
+                <div class="card-body">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-action="Login" asp-controller="Auth" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label">Usuario o correo</label>
+                            <input asp-for="UsuarioOCorreo" class="form-control" placeholder="Ingrese usuario o correo" />
+                            <span asp-validation-for="UsuarioOCorreo" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input asp-for="Password" class="form-control" placeholder="Ingrese contraseña" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Ingresar
+                        </button>
+                    </form>
+                </div>
+                <div class="text-center mt-3">
+                    <a asp-controller="Auth" asp-action="RecuperarPassword">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+
+                <div class="card-footer text-center">
+                    <small>Sistema POS Retail</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
